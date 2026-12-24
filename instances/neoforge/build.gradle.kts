@@ -25,9 +25,9 @@ repositories {
 dependencies {
     shadow(libs.kotlin.coroutines.core)
     shadow(libs.minecraft.astralibs.core)
-    shadow(libs.minecraft.astralibs.core.neoforge)
+    shadow(libs.minecraft.astralibs.neoforge.core)
     shadow(libs.minecraft.astralibs.command)
-    shadow(libs.kotlin.serialization.kaml)
+    shadow(libs.kotlin.kaml.serialization)
     shadow(libs.klibs.mikro.core)
     shadow(libs.klibs.kstorage)
     shadow(libs.minecraft.kyori.plain)
