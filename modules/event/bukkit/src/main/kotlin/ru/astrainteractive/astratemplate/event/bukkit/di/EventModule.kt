@@ -23,10 +23,7 @@ class EventModule(
         translationKrate = coreModule.translationKrate
     )
 
-    private val blockBreakLogEvent = BlockBreakLogEvent(
-        plugin = plugin,
-        mainScope = coreModule.mainScope
-    )
+    private val blockBreakLogEvent = BlockBreakLogEvent(plugin = plugin, mainScope = coreModule.mainScope)
 
     private val listeners: List<EventListener>
         get() = listOf(eventListener, inventoryClickListener)

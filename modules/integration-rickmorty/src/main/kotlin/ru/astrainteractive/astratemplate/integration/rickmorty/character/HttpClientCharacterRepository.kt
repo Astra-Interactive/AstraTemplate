@@ -20,10 +20,7 @@ internal class HttpClientCharacterRepository(
 
     override suspend fun fetchRandomCharacter(id: Int): Result<RMResponse> {
         return runCatching {
-            val request: HttpRequest = HttpRequest.newBuilder()
-                .uri(baseUri.resolve("character/$id"))
-                .GET()
-                .build()
+            val request: HttpRequest = HttpRequest.newBuilder().uri(baseUri.resolve("character/$id")).GET().build()
             val response = httpClient.send(request, BodyHandlers.ofString())
             jsonConfiguration.decodeFromString<RMResponse>(response.body())
         }.propagateCancellationException()

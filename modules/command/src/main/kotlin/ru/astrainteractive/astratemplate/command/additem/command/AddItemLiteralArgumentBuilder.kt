@@ -13,7 +13,7 @@ internal class AddItemLiteralArgumentBuilder(
     private val executor: AddItemExecutor
 ) {
     @Suppress("MagicNumber")
-    fun create(): LiteralArgumentBuilder<*> {
+    fun build(): LiteralArgumentBuilder<*> {
         return with(multiplatformCommand) {
             command("add") {
                 argument(

@@ -15,6 +15,7 @@ import ru.astrainteractive.astratemplate.gui.bukkit.sample.util.withColoredDispl
 import ru.astrainteractive.klibs.mikro.core.coroutines.CoroutineFeature
 import ru.astrainteractive.klibs.mikro.core.logging.JUtiltLogger
 import ru.astrainteractive.klibs.mikro.core.logging.Logger
+import ru.astrainteractive.klibs.mikro.core.util.tryCast
 import kotlin.random.Random
 
 internal class DefaultSampleGUIComponent(
@@ -47,7 +48,7 @@ internal class DefaultSampleGUIComponent(
     }
 
     private fun onItemStackClicked(slot: Int) {
-        val state = model.value as? SampleGuiComponent.Model.Items ?: return
+        val state = model.value.tryCast<SampleGuiComponent.Model.Items>() ?: return
 
         model.update {
             state.copy(items = state.items.withColoredDisplayName(index = slot, color = random.nextChatColor()))
@@ -55,7 +56,7 @@ internal class DefaultSampleGUIComponent(
     }
 
     private fun onPlayerHeadClicked(slot: Int, clickType: ClickType) {
-        val state = model.value as? SampleGuiComponent.Model.Users ?: return
+        val state = model.value.tryCast<SampleGuiComponent.Model.Users>() ?: return
         val users = state.users
         val user = users.getOrNull(slot) ?: return
         launch {

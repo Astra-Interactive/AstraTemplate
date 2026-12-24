@@ -12,7 +12,7 @@ internal class TranslationLiteralArgumentBuilder(
 ) {
     private val translation by translationKrate
 
-    fun create(): LiteralArgumentBuilder<*> {
+    fun build(): LiteralArgumentBuilder<*> {
         return with(multiplatformCommand) {
             command("translation") {
                 runs { ctx ->

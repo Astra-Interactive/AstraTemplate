@@ -9,6 +9,7 @@ import ru.astrainteractive.astratemplate.command.additem.command.AddItemLiteralA
 import ru.astrainteractive.astratemplate.command.api.CommandErrorHandler
 import ru.astrainteractive.astratemplate.command.damage.command.DamageLiteralArgumentBuilder
 import ru.astrainteractive.astratemplate.command.reload.command.ReloadLiteralArgumentBuilder
+import ru.astrainteractive.astratemplate.command.rickmorty.api.CharacterFetcher
 import ru.astrainteractive.astratemplate.command.rickmorty.command.RickMortyLiteralArgumentBuilder
 import ru.astrainteractive.astratemplate.command.sample.command.GuiLiteralArgumentBuilder
 import ru.astrainteractive.astratemplate.command.translation.command.TranslationLiteralArgumentBuilder
@@ -18,7 +19,7 @@ import ru.astrainteractive.astratemplate.gui.api.di.GuiModule
 class CommandModule(
     coreModule: CoreModule,
     guiModule: GuiModule,
-    fetchRandomCharacter: suspend (Int) -> Result<Any>,
+    characterFetcher: CharacterFetcher,
     lifecyclePlugin: Lifecycle,
     commandRegistrarContext: CommandRegistrarContext,
     multiplatformCommand: MultiplatformCommand
@@ -32,37 +33,35 @@ class CommandModule(
         AddItemLiteralArgumentBuilder(
             multiplatformCommand = multiplatformCommand,
             errorHandler = errorHandler,
-            executor = AddItemExecutor(
-                translationKrate = coreModule.translationKrate
-            )
-        ).create(),
+            executor = AddItemExecutor(translationKrate = coreModule.translationKrate)
+        ).build(),
         TranslationLiteralArgumentBuilder(
             translationKrate = coreModule.translationKrate,
             multiplatformCommand = multiplatformCommand
-        ).create(),
+        ).build(),
         DamageLiteralArgumentBuilder(
             translationKrate = coreModule.translationKrate,
             multiplatformCommand = multiplatformCommand,
             errorHandler = errorHandler
-        ).create(),
+        ).build(),
         GuiLiteralArgumentBuilder(
             multiplatformCommand = multiplatformCommand,
             router = guiModule.router,
             errorHandler = errorHandler
-        ).create(),
+        ).build(),
         ReloadLiteralArgumentBuilder(
             translationKrate = coreModule.translationKrate,
             lifecyclePlugin = lifecyclePlugin,
             multiplatformCommand = multiplatformCommand,
             errorHandler = errorHandler
-        ).create(),
+        ).build(),
         RickMortyLiteralArgumentBuilder(
             scope = coreModule.ioScope,
-            fetchRandomCharacter = fetchRandomCharacter,
+            characterFetcher = characterFetcher,
             multiplatformCommand = multiplatformCommand,
             errorHandler = errorHandler,
             translationKrate = coreModule.translationKrate
-        ).create()
+        ).build()
     )
 
     val lifecycle: Lifecycle = Lifecycle.Lambda(

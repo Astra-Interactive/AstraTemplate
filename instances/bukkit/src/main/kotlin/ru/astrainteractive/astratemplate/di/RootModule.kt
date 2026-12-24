@@ -21,10 +21,7 @@ internal class RootModule(plugin: LifecyclePlugin) {
         dataFolder = plugin.dataFolder,
         dispatchers = DefaultBukkitDispatchers(plugin),
         commandRegistrarContextFactory = { mainScope ->
-            PaperCommandRegistrarContext(
-                mainScope = mainScope,
-                plugin = plugin
-            )
+            PaperCommandRegistrarContext(mainScope = mainScope, plugin = plugin)
         }
     )
 
@@ -42,7 +39,7 @@ internal class RootModule(plugin: LifecyclePlugin) {
     )
     val commandModule: CommandModule = CommandModule(
         coreModule = coreModule,
-        fetchRandomCharacter = rickMortyModule.characterRepository::fetchRandomCharacter,
+        characterFetcher = rickMortyModule.characterRepository::fetchRandomCharacter,
         guiModule = guiModule,
         lifecyclePlugin = plugin,
         commandRegistrarContext = coreModule.commandRegistrarContext,

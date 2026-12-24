@@ -19,12 +19,12 @@ internal class CommandErrorHandler(
 ) : Logger by JUtiltLogger("AstraTemplate-CommandErrorHandler") {
     private val translation by translationKrate
 
-    fun onFailure(ctx: CommandContext<Any>, throwable: Throwable) {
+    fun onFailure(ctx: CommandContext<Any>, t: Throwable) {
         with(multiplatformCommand) {
             val sender = ctx.getSender()
-            when (throwable) {
+            when (t) {
                 is AddItemError -> {
-                    when (throwable) {
+                    when (t) {
                         is AddItemError.ItemNotFound -> {
                             sender.sendMessage(translation.addItem.itemNotFound)
                         }
@@ -39,10 +39,10 @@ internal class CommandErrorHandler(
                 is NoPotionEffectTypeException,
                 is BadArgumentException,
                 is ArgumentConverterException -> {
-                    error { "#handle intentionally unhandled error: $throwable" }
+                    error { "#handle intentionally unhandled error: $t" }
                 }
                 else -> {
-                    error { "#handle unhandled error: $throwable" }
+                    error { "#handle unhandled error: $t" }
                 }
             }
         }

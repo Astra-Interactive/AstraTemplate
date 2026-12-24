@@ -41,9 +41,7 @@ class ExposedModule(
             replay = 1
         )
 
-    val userRepository: UserRepository = ExposedUserRepository(
-        databaseFlow = databaseFlow,
-    )
+    val userRepository: UserRepository = ExposedUserRepository(databaseFlow = databaseFlow)
 
     val lifecycle: Lifecycle by lazy {
         Lifecycle.Lambda()
