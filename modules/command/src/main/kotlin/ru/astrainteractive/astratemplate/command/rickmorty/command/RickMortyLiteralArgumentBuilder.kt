@@ -7,6 +7,7 @@ import kotlinx.coroutines.launch
 import ru.astrainteractive.astralibs.command.api.brigadier.command.MultiplatformCommand
 import ru.astrainteractive.astralibs.command.api.brigadier.sender.KCommandSender
 import ru.astrainteractive.astratemplate.command.api.CommandErrorHandler
+import ru.astrainteractive.astratemplate.command.rickmorty.api.CharacterFetcher
 import ru.astrainteractive.astratemplate.core.plugin.model.PluginTranslation
 import ru.astrainteractive.klibs.kstorage.api.CachedKrate
 import ru.astrainteractive.klibs.kstorage.api.getValue
@@ -14,7 +15,7 @@ import kotlin.random.Random
 
 internal class RickMortyLiteralArgumentBuilder(
     private val scope: CoroutineScope,
-    private val fetchRandomCharacter: suspend (Int) -> Result<Any>,
+    private val characterFetcher: CharacterFetcher,
     private val multiplatformCommand: MultiplatformCommand,
     private val errorHandler: CommandErrorHandler,
     translationKrate: CachedKrate<PluginTranslation>
@@ -23,18 +24,18 @@ internal class RickMortyLiteralArgumentBuilder(
 
     private fun send(sender: KCommandSender, number: Int) {
         scope.launch {
-            fetchRandomCharacter.invoke(number)
+            characterFetcher.fetchRandomCharacter(number)
                 .onSuccess { character ->
                     sender.sendMessage(translation.rickMorty.success(character.toString()))
                 }
-                .onFailure { error ->
-                    sender.sendMessage(translation.rickMorty.failure(error.message.orEmpty()))
+                .onFailure { t ->
+                    sender.sendMessage(translation.rickMorty.failure(t.message.orEmpty()))
                 }
         }
     }
 
     @Suppress("MagicNumber")
-    fun create(): LiteralArgumentBuilder<*> {
+    fun build(): LiteralArgumentBuilder<*> {
         return with(multiplatformCommand) {
             command("rickandmorty") {
                 literal("random") {

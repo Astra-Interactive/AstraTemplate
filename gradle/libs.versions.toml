@@ -19,7 +19,7 @@ joml = "1.10.9" # https://github.com/JOML-CI/JOML
 klibs-gradleplugin = "2.9.1" # https://github.com/makeevrserg/gradle-plugin
 klibs-kstorage = "5.3.1" # https://github.com/makeevrserg/klibs.kstorage
 klibs-mikro = "1.28.1" # https://github.com/makeevrserg/klibs.mikro
-klibs-rules = "0.28.0" # https://github.com/Astra-Interactive/rules-architecture
+klibs-rules = "0.43.0" # https://github.com/Astra-Interactive/rules-architecture
 kotlin-benchmark = "0.4.19" # https://github.com/Kotlin/kotlinx-benchmark
 kotlin-coroutines = "1.11.0" # https://github.com/Kotlin/kotlinx.coroutines
 kotlin-datetime = "0.8.0" # https://github.com/Kotlin/kotlinx-datetime
@@ -91,10 +91,10 @@ kotlin-coroutines-coreJvm = { module = "org.jetbrains.kotlinx:kotlinx-coroutines
 kotlin-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlin-coroutines" }
 kotlin-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime-jvm", version.ref = "kotlin-datetime" }
 kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin-version" }
+kotlin-json-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlin-serialization" }
+kotlin-kaml-serialization = { module = "com.charleskorn.kaml:kaml", version.ref = "kotlin-serialization-kaml" }
+kotlin-protobuf-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-protobuf", version.ref = "kotlin-serialization" }
 kotlin-serialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin-version" }
-kotlin-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlin-serialization" }
-kotlin-serialization-kaml = { module = "com.charleskorn.kaml:kaml", version.ref = "kotlin-serialization-kaml" }
-kotlin-serialization-protobuf = { module = "org.jetbrains.kotlinx:kotlinx-serialization-protobuf", version.ref = "kotlin-serialization" }
 kotlin-tooling-core = { module = "org.jetbrains.kotlin:kotlin-tooling-core", version.ref = "kotlin-version" }
 ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
 ktor-client-contentNegitiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
@@ -102,16 +102,16 @@ ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-json = { module = "io.ktor:ktor-client-json", version.ref = "ktor" }
 ktor-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
 ktor-serialization-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+minecraft-astralibs-bukkit-command = { module = "ru.astrainteractive.astralibs:command-bukkit", version.ref = "minecraft-astralibs" }
+minecraft-astralibs-bukkit-core = { module = "ru.astrainteractive.astralibs:core-bukkit", version.ref = "minecraft-astralibs" }
 minecraft-astralibs-command = { module = "ru.astrainteractive.astralibs:command", version.ref = "minecraft-astralibs" }
-minecraft-astralibs-command-bukkit = { module = "ru.astrainteractive.astralibs:command-bukkit", version.ref = "minecraft-astralibs" }
 minecraft-astralibs-core = { module = "ru.astrainteractive.astralibs:core", version.ref = "minecraft-astralibs" }
-minecraft-astralibs-core-bukkit = { module = "ru.astrainteractive.astralibs:core-bukkit", version.ref = "minecraft-astralibs" }
-minecraft-astralibs-core-forge = { module = "ru.astrainteractive.astralibs:core-forge", version.ref = "minecraft-astralibs" }
-minecraft-astralibs-core-minecraft = { module = "ru.astrainteractive.astralibs:core-minecraft", version.ref = "minecraft-astralibs" }
-minecraft-astralibs-core-neoforge = { module = "ru.astrainteractive.astralibs:core-neoforge", version.ref = "minecraft-astralibs" }
 minecraft-astralibs-exposed = { module = "ru.astrainteractive.astralibs:exposed", version.ref = "minecraft-astralibs" }
+minecraft-astralibs-forge-core = { module = "ru.astrainteractive.astralibs:core-forge", version.ref = "minecraft-astralibs" }
 minecraft-astralibs-localization = { module = "ru.astrainteractive.astralibs:localization", version.ref = "minecraft-astralibs" }
 minecraft-astralibs-menu-bukkit = { module = "ru.astrainteractive.astralibs:menu-bukkit", version.ref = "minecraft-astralibs" }
+minecraft-astralibs-minecraft-core = { module = "ru.astrainteractive.astralibs:core-minecraft", version.ref = "minecraft-astralibs" }
+minecraft-astralibs-neoforge-core = { module = "ru.astrainteractive.astralibs:core-neoforge", version.ref = "minecraft-astralibs" }
 minecraft-astralibs-orm = { module = "ru.astrainteractive.astralibs:orm", version.ref = "minecraft-astralibs" }
 minecraft-authlib = { module = "com.mojang:authlib", version.ref = "minecraft-authlib" }
 minecraft-brigadier = { module = "com.mojang:brigadier", version.ref = "minecraft-brigadier" }
@@ -147,9 +147,9 @@ minecraft-velocity-api = { module = "com.velocitypowered:velocity-api", version.
 telegrambots-client = { module = "org.telegram:telegrambots-client", version.ref = "telegrambots" }
 telegrambots-extensions = { module = "org.telegram:telegrambots-extensions", version.ref = "telegrambots" }
 telegrambots-longpolling = { module = "org.telegram:telegrambots-longpolling", version.ref = "telegrambots" }
+tests-junit-api-jupiter = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "tests-junit-jupiter-api" }
 tests-junit-bom = { module = "org.junit:junit-bom", version.ref = "tests-junit-bom" }
 tests-junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
-tests-junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "tests-junit-jupiter-api" }
 tests-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5" }
 tests-kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test" }
 tests-mockito = { module = "org.mockito:mockito-core", version.ref = "tests-mockito" }

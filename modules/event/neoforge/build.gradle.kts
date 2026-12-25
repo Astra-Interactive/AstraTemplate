@@ -17,9 +17,9 @@ dependencies {
     implementation(libs.klibs.mikro.core)
     implementation(libs.klibs.mikro.extensions)
     implementation(libs.kotlin.coroutines.core)
-    implementation(libs.kotlin.serialization.json)
+    implementation(libs.kotlin.json.serialization)
     implementation(libs.minecraft.astralibs.core)
-    implementation(libs.minecraft.astralibs.core.neoforge)
+    implementation(libs.minecraft.astralibs.neoforge.core)
 
     implementation(projects.modules.core)
 }

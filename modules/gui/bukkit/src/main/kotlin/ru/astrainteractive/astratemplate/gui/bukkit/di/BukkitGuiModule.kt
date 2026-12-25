@@ -17,15 +17,11 @@ class BukkitGuiModule(
     override val router: Router = BukkitRouter(
         ioScope = coreModule.ioScope,
         dispatchers = coreModule.dispatchers,
-        createSlotContext = { locale -> SlotContext(coreModule.translationKrate, locale) },
-        userRepository = userRepository,
-        random = Random.Default,
-        sampleComponentFactory = ::DefaultSampleGUIComponent,
-        sampleGuiFactory = { slotContext, sampleComponent ->
+        sampleGuiFactory = SampleGUI.Factory { locale ->
             SampleGUI(
-                slotContext = slotContext,
+                slotContext = SlotContext(coreModule.translationKrate, locale),
                 dispatchers = coreModule.dispatchers,
-                sampleComponent = sampleComponent
+                sampleComponent = DefaultSampleGUIComponent(userRepository, Random.Default)
             )
         }
     )

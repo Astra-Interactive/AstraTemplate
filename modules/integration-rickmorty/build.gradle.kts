@@ -13,8 +13,8 @@ linter {
 dependencies {
     implementation(libs.klibs.mikro.core)
     implementation(libs.kotlin.coroutines.core)
-    implementation(libs.kotlin.serialization.json)
-    implementation(libs.kotlin.serialization.kaml)
+    implementation(libs.kotlin.json.serialization)
+    implementation(libs.kotlin.kaml.serialization)
 
     testImplementation(libs.kotlin.coroutines.test)
     testImplementation(libs.tests.kotlin.test)

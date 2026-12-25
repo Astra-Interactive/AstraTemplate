@@ -11,9 +11,6 @@ class RickMortyModule {
     }
 
     val characterRepository: CharacterRepository by lazy {
-        HttpClientCharacterRepository(
-            httpClient = httpClient,
-            baseUri = URI("https://rickandmortyapi.com/api/")
-        )
+        HttpClientCharacterRepository(httpClient = httpClient, baseUri = URI("https://rickandmortyapi.com/api/"))
     }
 }

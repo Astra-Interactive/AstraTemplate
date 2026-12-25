@@ -11,7 +11,7 @@ internal class GuiLiteralArgumentBuilder(
     private val errorHandler: CommandErrorHandler
 ) {
 
-    fun create(): LiteralArgumentBuilder<*> {
+    fun build(): LiteralArgumentBuilder<*> {
         return with(multiplatformCommand) {
             command("atempgui") {
                 runs(errorHandler::onFailure) { ctx ->

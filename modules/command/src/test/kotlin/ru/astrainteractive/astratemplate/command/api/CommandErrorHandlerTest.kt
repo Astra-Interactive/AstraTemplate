@@ -34,12 +34,8 @@ class CommandErrorHandlerTest {
         dispatcher.execute(input, Any())
     }
 
-    private fun executeFailing(failure: Throwable) {
-        val command = with(multiplatformCommand) {
-            command("template") {
-                runs(handler::onFailure) { _ -> throw failure }
-            }
-        }
+    private fun executeFailing(t: Throwable) {
+        val command = with(multiplatformCommand) { command("template") { runs(handler::onFailure) { _ -> throw t } } }
         execute(command, "template")
     }
 

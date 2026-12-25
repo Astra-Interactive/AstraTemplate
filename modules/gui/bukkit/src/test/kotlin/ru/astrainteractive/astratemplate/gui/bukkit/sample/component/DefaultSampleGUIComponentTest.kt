@@ -18,10 +18,7 @@ import kotlin.time.Duration.Companion.seconds
 
 class DefaultSampleGUIComponentTest {
     private val repository = InMemoryUserRepository()
-    private val component = DefaultSampleGUIComponent(
-        userRepository = repository,
-        random = Random(seed = 1)
-    )
+    private val component = DefaultSampleGUIComponent(userRepository = repository, random = Random(seed = 1))
 
     private suspend fun awaitUsers(count: Int): SampleGuiComponent.Model.Users {
         return withTimeout(5.seconds) {

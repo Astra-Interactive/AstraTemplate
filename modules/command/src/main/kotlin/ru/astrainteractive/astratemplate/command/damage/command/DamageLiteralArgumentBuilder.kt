@@ -16,7 +16,7 @@ internal class DamageLiteralArgumentBuilder(
 ) {
     private val translation by translationKrate
 
-    fun create(): LiteralArgumentBuilder<*> {
+    fun build(): LiteralArgumentBuilder<*> {
         return with(multiplatformCommand) {
             command("adamage") {
                 runs(errorHandler::onFailure) { ctx ->

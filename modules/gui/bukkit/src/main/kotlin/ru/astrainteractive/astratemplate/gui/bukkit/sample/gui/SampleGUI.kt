@@ -34,12 +34,16 @@ import ru.astrainteractive.astratemplate.gui.bukkit.slot.prevPageSlot
 import ru.astrainteractive.astratemplate.gui.bukkit.slot.userSlot
 import ru.astrainteractive.klibs.mikro.core.coroutines.CoroutineFeature
 import ru.astrainteractive.klibs.mikro.core.dispatchers.KotlinDispatchers
+import java.util.Locale
 
 internal class SampleGUI(
     private val slotContext: SlotContext,
     dispatchers: KotlinDispatchers,
     private val sampleComponent: SampleGuiComponent
 ) : InventoryMenu() {
+    fun interface Factory {
+        operator fun invoke(locale: Locale): SampleGUI
+    }
 
     override val childComponents: List<CoroutineScope>
         get() = listOf(sampleComponent)
@@ -47,23 +51,16 @@ internal class SampleGUI(
     override val title: Component = slotContext.translation.menu.title.toComponent(slotContext.locale)
     override val inventorySize: InventorySize = InventorySize.XL
 
-    override val menuScope: CoroutineScope = CoroutineFeature
-        .Default(dispatchers.Main)
-        .withTimings()
+    override val menuScope: CoroutineScope = CoroutineFeature.Default(dispatchers.Main).withTimings()
 
     private val inventoryMap by lazy {
         sampleInventoryLayout(isCompact = true)
     }
 
-    private val paginator = DefaultPaginator(
-        maxItemsPerPage = inventoryMap.count(SampleSlotKey.CONTENT_ITEM)
-    )
+    private val paginator = DefaultPaginator(maxItemsPerPage = inventoryMap.count(SampleSlotKey.CONTENT_ITEM))
 
     private val borderButtons: List<InventorySlot>
-        get() = inventoryMap.mapSlotsNotNull(
-            key = SampleSlotKey.BORDER,
-            transform = slotContext::borderSlot
-        )
+        get() = inventoryMap.mapSlotsNotNull(key = SampleSlotKey.BORDER, transform = slotContext::borderSlot)
 
     private val nextPageButton: InventorySlot
         get() = slotContext.nextPageSlot(

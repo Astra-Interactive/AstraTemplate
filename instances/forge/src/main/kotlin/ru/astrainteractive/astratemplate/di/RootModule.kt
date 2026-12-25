@@ -31,10 +31,7 @@ internal class RootModule(forgeLifecycleServer: ForgeLifecycleServer) {
     )
 
     private val exposedModule: ExposedModule by lazy {
-        ExposedModule(
-            configFlow = coreModule.configKrate.cachedStateFlow,
-            ioScope = coreModule.ioScope
-        )
+        ExposedModule(configFlow = coreModule.configKrate.cachedStateFlow, ioScope = coreModule.ioScope)
     }
 
     private val rickMortyModule: RickMortyModule by lazy {
@@ -46,7 +43,7 @@ internal class RootModule(forgeLifecycleServer: ForgeLifecycleServer) {
         CommandModule(
             coreModule = coreModule,
             guiModule = guiModule,
-            fetchRandomCharacter = rickMortyModule.characterRepository::fetchRandomCharacter,
+            characterFetcher = rickMortyModule.characterRepository::fetchRandomCharacter,
             lifecyclePlugin = forgeLifecycleServer,
             commandRegistrarContext = coreModule.commandRegistrarContext,
             multiplatformCommand = MultiplatformCommand(MinecraftMultiplatformCommands())

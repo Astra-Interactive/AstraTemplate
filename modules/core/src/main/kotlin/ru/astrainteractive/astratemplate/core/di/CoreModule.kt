@@ -26,16 +26,18 @@ import java.io.File
 class CoreModule(
     val dataFolder: File,
     val dispatchers: KotlinDispatchers,
-    commandRegistrarContextFactory: (mainScope: CoroutineScope) -> CommandRegistrarContext
+    commandRegistrarContextFactory: CommandRegistrarContextFactory
 ) {
-    private val coroutineExceptionHandler = CoroutineExceptionHandler { _, throwable ->
-        val logger = JUtiltLogger("${BuildKonfig.id}-CoroutineExceptionHandler")
-        logger.error(throwable) { "Error happened inside global coroutine scope!" }
+    fun interface CommandRegistrarContextFactory {
+        operator fun invoke(mainScope: CoroutineScope): CommandRegistrarContext
     }
 
-    val ioScope = CoroutineFeature
-        .Default(dispatchers.IO + SupervisorJob() + coroutineExceptionHandler)
-        .withTimings()
+    private val coroutineExceptionHandler = CoroutineExceptionHandler { _, t ->
+        val logger = JUtiltLogger("${BuildKonfig.id}-CoroutineExceptionHandler")
+        logger.error(t) { "Error happened inside global coroutine scope!" }
+    }
+
+    val ioScope = CoroutineFeature.Default(dispatchers.IO + SupervisorJob() + coroutineExceptionHandler).withTimings()
 
     // Main dispatcher is initialized later after server onCreate
     val mainScope: CoroutineScope by lazy {
@@ -71,10 +73,7 @@ class CoreModule(
     val configKrate = DefaultMutableKrate(
         factory = ::PluginConfiguration,
         loader = {
-            yamlFormat.parseOrWriteIntoDefault(
-                file = dataFolder.resolve("config.yml"),
-                default = ::PluginConfiguration
-            )
+            yamlFormat.parseOrWriteIntoDefault(file = dataFolder.resolve("config.yml"), default = ::PluginConfiguration)
         }
     ).asStateFlowKrate()
 
