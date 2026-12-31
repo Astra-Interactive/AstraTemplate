@@ -7,6 +7,7 @@ import kotlin.random.Random
 
 internal fun Random.nextChatColor(): ChatColor = ChatColor.entries[nextInt(ChatColor.entries.size)]
 
-internal fun Random.nextItemStack(): ItemStack = ItemStack(Material.entries[nextInt(Material.entries.size)])
-
-internal fun Random.nextItemStacks(count: Int): List<ItemStack> = List(count) { nextItemStack() }
+internal fun Random.nextItemStacks(count: Int): List<ItemStack> {
+    val itemMaterials = Material.entries.filter(Material::isItem)
+    return List(count) { ItemStack(itemMaterials.random(this)) }
+}

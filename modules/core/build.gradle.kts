@@ -34,7 +34,7 @@ buildConfig {
         buildConfigField(
             type = "String",
             name = name,
-            value = "\"${value}\""
+            value = value
         )
     }
     buildConfigStringField("id", requireProjectInfo.name.lowercase())
