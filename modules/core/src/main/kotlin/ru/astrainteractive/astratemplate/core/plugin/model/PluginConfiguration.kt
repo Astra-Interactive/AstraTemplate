@@ -23,7 +23,7 @@ data class PluginConfiguration(
     @YamlComment("Description for list")
     val anotherList: List<Section> = listOf(),
     @SerialName("database")
-    val database: DatabaseConfiguration = DatabaseConfiguration.H2("db")
+    val database: DatabaseConfiguration = DatabaseConfiguration.H2("./db")
 ) {
     @Serializable
     data class Section(

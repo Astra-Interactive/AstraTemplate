@@ -2,8 +2,11 @@ package ru.astrainteractive.astratemplate.data.exposed.user
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.JdbcTransaction
 import org.jetbrains.exposed.v1.jdbc.deleteWhere
 import org.jetbrains.exposed.v1.jdbc.insertAndGetId
 import org.jetbrains.exposed.v1.jdbc.selectAll
@@ -18,11 +21,16 @@ import java.util.UUID
 
 internal class ExposedUserRepository(
     private val databaseFlow: Flow<Database>,
+    private val mutex: Mutex
 ) : UserRepository {
-    private suspend fun requireDatabase() = databaseFlow.first()
+    private suspend fun <T> query(statement: JdbcTransaction.() -> T): T {
+        return mutex.withLock {
+            transaction(databaseFlow.first()) { statement.invoke(this) }
+        }
+    }
 
     override suspend fun insertUser(user: User): Int {
-        return transaction(requireDatabase()) {
+        return query {
             UserTable.insertAndGetId { statement ->
                 statement[UserTable.discordId] = user.discordId
                 statement[UserTable.minecraftUuid] = user.minecraftUUID
@@ -31,7 +39,7 @@ internal class ExposedUserRepository(
     }
 
     override suspend fun insertRating(user: User): Int {
-        return transaction(requireDatabase()) {
+        return query {
             UserRatingTable.insertAndGetId { statement ->
                 statement[UserRatingTable.userID] = user.id
                 statement[UserRatingTable.reason] = UUID.randomUUID().toString()
@@ -40,7 +48,7 @@ internal class ExposedUserRepository(
     }
 
     override suspend fun selectRating(user: User): List<Rating> {
-        return transaction(requireDatabase()) {
+        return query {
             UserRatingTable.selectAll()
                 .where { UserRatingTable.userID.eq(user.id) }
                 .map { row ->
@@ -54,7 +62,7 @@ internal class ExposedUserRepository(
     }
 
     override suspend fun updateUser(user: User) {
-        return transaction(requireDatabase()) {
+        return query {
             UserTable
                 .update(
                     where = {
@@ -69,13 +77,13 @@ internal class ExposedUserRepository(
     }
 
     override suspend fun deleteUser(user: User) {
-        return transaction(requireDatabase()) {
+        return query {
             UserTable.deleteWhere { UserTable.id.eq(user.id) }
         }
     }
 
     override suspend fun loadUsers(): List<User> {
-        return transaction(requireDatabase()) {
+        return query {
             UserTable
                 .selectAll()
                 .map { row ->

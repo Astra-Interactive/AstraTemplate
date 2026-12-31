@@ -3,6 +3,7 @@
 package ru.astrainteractive.astratemplate.data.exposed.user
 
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.test.TestResult
 import kotlinx.coroutines.test.runTest
 import org.jetbrains.exposed.v1.jdbc.Database
@@ -33,7 +34,7 @@ class ExposedUserRepositoryTest {
         transaction(database) {
             SchemaUtils.create(UserRatingTable, UserTable)
         }
-        repository = ExposedUserRepository(databaseFlow = flowOf(database))
+        repository = ExposedUserRepository(databaseFlow = flowOf(database), mutex = Mutex())
     }
 
     @AfterTest
